@@ -6,7 +6,7 @@ defmodule Fulminating_FarmlandTest do
     assert Fulminating_Farmland.p1("sample.txt") == 16
   end
 
-  # test "p2 returns smallest result" do
-  #  assert Fulminating_FarmlandTest.p2("sample.txt") == 193_050
-  # end
+  test "p2 returns smallest result" do
+    assert Fulminating_Farmland.p2("sample2.txt") == 32
+  end
 end
