@@ -14,10 +14,36 @@ defmodule Foggy_Forest do
     IO.inspect({row, col}, label: :curent_position)
 
     # check for any top right corner candidates
+    top_right_candidates =
+      Enum.filter(grid, fn {a, b} -> b != col and a == row end)
+      |> IO.inspect(label: :top_right_candidates)
 
-    # Check if the grif also contains bottom left and right corners.
+    # Check if the grif also contains bottom left
+    bottom_left_candidates =
+      Enum.filter(grid, fn {a, b} -> a != row and b == col end)
+      |> IO.inspect(label: :bottom_left_candidates)
 
-    acc
+    # bottom right corner where
+    bottom_right_candidates =
+      for {trr, trc} <- top_right_candidates,
+          {blr, blc} <- bottom_left_candidates,
+          trc - col == blr - row,
+          trc > col,
+          blr > row do
+        Enum.filter(grid, fn {brr, brc} ->
+          brr == blr and trc == brc and trr == row and blc == col
+        end)
+      end
+      |> List.flatten()
+      |> IO.inspect(label: :bottom_row_candidates)
+
+    bottom_rights = bottom_right_candidates |> Enum.count() |> IO.inspect(label: :bottom_rights)
+
+    if bottom_rights > 0 do
+      acc + bottom_rights
+    else
+      acc
+    end
   end
 
   defp corner_coordinates(list) do
